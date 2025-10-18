@@ -1,0 +1,124 @@
+/* --- Global Styles & Variables --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+:root {
+  --primary-color: #4f46e5; /* A nice indigo */
+  --primary-hover: #4338ca;
+  --background-color: #f3f4f6; /* Light gray */
+  --card-background: #ffffff;
+  --text-color: #111827;
+  --subtle-text-color: #6b7280;
+  --border-color: #d1d5db;
+  --success-color: #16a34a;
+  --error-color: #dc2626;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* --- Main App Container (The Card) --- */
+.container {
+  background-color: var(--card-background);
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  padding: 32px 40px;
+  margin: 20px;
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+  text-align: center;
+}
+
+.container h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.container p {
+  color: var(--subtle-text-color);
+  margin: 0;
+  max-width: 90%;
+}
+
+/* --- Row and Input Styling --- */
+.row {
+  display: flex;
+  flex-direction: column; /* Stack elements vertically for better alignment */
+  gap: 12px;
+  width: 100%;
+  align-items: center;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 1rem;
+  box-sizing: border-box; /* Ensures padding doesn't affect width */
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+
+/* --- Button Styling --- */
+button {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  background-color: var(--border-color);
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* --- Status Message (FIX FOR OVERFLOW) --- */
+.status-message {
+  margin-top: 8px;
+  color: var(--subtle-text-color);
+  width: 100%;
+  max-width: 450px; /* Ensures it doesn't touch the card edges */
+  
+  /* These two lines are the magic for preventing overflow */
+  word-wrap: break-word; /* For older browsers */
+  overflow-wrap: break-word; /* For modern browsers */
+  
+  line-height: 1.5;
+  font-style: normal;
+}
+.status-message.success {
+  color: var(--success-color);
+}
+
+.status-message.error {
+  color: var(--error-color);
+}
